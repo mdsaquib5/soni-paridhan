@@ -1,0 +1,25 @@
+.bar {
+  background: linear-gradient(100deg, var(--maroon-deep), var(--maroon) 50%, var(--rose-deep));
+  color: var(--cream);
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+}
+.track {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding-block: 0.5rem;
+  animation: marquee 26s linear infinite;
+  will-change: transform;
+}
+.bar:hover .track {
+  animation-play-state: paused;
+}
+.item {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; gap: 1.5rem; padding-inline: 1rem; }
+}

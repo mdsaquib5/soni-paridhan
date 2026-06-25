@@ -1,0 +1,144 @@
+.card {
+  position: relative;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--line);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-rose);
+  border-color: var(--rose);
+}
+
+.media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.media :global(.theme-cream),
+.media :global(.theme-gold),
+.media img,
+.media > div {
+  transition: transform 0.7s var(--ease);
+}
+.card:hover .media img,
+.card:hover .media > div {
+  transform: scale(1.06);
+}
+
+/* badge */
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  color: #fff;
+  background: var(--gold-deep);
+  box-shadow: var(--shadow-sm);
+}
+.badge_bestseller { background: linear-gradient(120deg, var(--gold-deep), var(--gold)); }
+.badge_new { background: linear-gradient(120deg, var(--emerald), #3f8f73); }
+.badge_trending { background: linear-gradient(120deg, var(--maroon), var(--rose-deep)); }
+
+/* wishlist heart */
+.wish {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 253, 248, 0.9);
+  color: var(--rose-deep);
+  font-size: 1rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s var(--ease), background 0.25s;
+}
+.wish:hover {
+  transform: scale(1.12);
+  background: #fff;
+}
+.wishOn {
+  color: var(--rose-deep);
+  animation: heart-pop 0.45s var(--ease);
+}
+
+/* quick add slides up on hover */
+.quickWrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  transform: translateY(120%);
+  opacity: 0;
+  transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
+}
+.card:hover .quickWrap {
+  transform: translateY(0);
+  opacity: 1;
+}
+.quickAdd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: rgba(255, 253, 248, 0.94);
+  backdrop-filter: blur(4px);
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow);
+  transition: background 0.25s, color 0.25s;
+}
+.quickAdd:hover {
+  background: linear-gradient(120deg, var(--gold-deep), var(--gold), var(--gold-bright));
+  color: #fff;
+}
+
+/* body */
+.body {
+  padding: 1rem 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.fabric {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  font-weight: 600;
+}
+.name {
+  font-size: 1.08rem;
+  line-height: 1.25;
+}
+.name a {
+  transition: color 0.25s;
+}
+.name a:hover {
+  color: var(--maroon);
+}
+
+/* On touch devices, reveal quick-add (no hover) */
+@media (hover: none) {
+  .quickWrap { transform: translateY(0); opacity: 1; }
+}

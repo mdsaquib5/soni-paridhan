@@ -1,0 +1,48 @@
+.price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.now {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink);
+}
+.mrp {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+.off {
+  color: var(--maroon);
+  font-weight: 600;
+  font-size: 0.82em;
+}
+
+.price.sm .now { font-size: 1.05rem; }
+.price.md .now { font-size: 1.25rem; }
+.price.lg .now { font-size: 1.7rem; }
+.price.sm .mrp,
+.price.sm .off { font-size: 0.8rem; }
+.price.md .mrp { font-size: 0.95rem; }
+.price.lg .mrp { font-size: 1.1rem; }
+
+/* rating */
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink-soft);
+}
+.stars {
+  display: inline-flex;
+  gap: 1px;
+  color: var(--gold);
+}
+.rating.sm { font-size: 0.78rem; }
+.rating.sm .stars { font-size: 0.8rem; }
+.rating.md { font-size: 0.9rem; }
+.rating.md .stars { font-size: 0.95rem; }
+.value { font-weight: 600; color: var(--ink); }
+.reviews { opacity: 0.8; }

@@ -1,0 +1,116 @@
+.wrap {
+  padding-block: var(--section-y);
+  background:
+    radial-gradient(50% 60% at 0% 50%, rgba(218, 138, 164, 0.08), transparent 60%),
+    var(--bg);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 6vw, 4.5rem);
+  align-items: center;
+}
+
+/* overlapping image frames */
+.visual {
+  position: relative;
+  min-height: 420px;
+}
+.frameA,
+.frameB {
+  position: absolute;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 5px solid var(--surface);
+  box-shadow: var(--shadow);
+}
+.frameA {
+  width: 64%;
+  aspect-ratio: 3 / 4;
+  top: 0;
+  left: 0;
+  z-index: 2;
+}
+.frameB {
+  width: 52%;
+  aspect-ratio: 1 / 1;
+  bottom: 0;
+  right: 0;
+  z-index: 1;
+}
+.frameA > div,
+.frameB > div {
+  height: 100%;
+}
+.bloom {
+  position: absolute;
+  width: 84px;
+  color: var(--gold);
+  top: 8%;
+  right: 4%;
+  z-index: 3;
+  animation: spin-slow 26s linear infinite;
+  opacity: 0.7;
+}
+
+/* copy */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 1rem;
+}
+.eyebrow .bn {
+  font-size: 1.05rem;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--maroon);
+}
+.dot { color: var(--rose); }
+
+.title {
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  margin-bottom: 1.2rem;
+}
+.text {
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  margin-bottom: 1rem;
+}
+.text .bn { color: var(--maroon); font-size: 1.05rem; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: clamp(1rem, 3vw, 2rem);
+  margin: 1.6rem 0 2rem;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+.value {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  font-weight: 600;
+  color: var(--gold-deep);
+  line-height: 1.1;
+}
+.label {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 880px) {
+  .inner { grid-template-columns: 1fr; }
+  .visual { min-height: 360px; max-width: 460px; }
+}
+@media (max-width: 460px) {
+  .stats { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+}

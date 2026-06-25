@@ -1,0 +1,54 @@
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+.center {
+  align-items: center;
+  text-align: center;
+}
+.left {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.eyebrow .bn {
+  font-size: 0.95rem;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--maroon);
+}
+.dot {
+  color: var(--gold);
+}
+
+.title {
+  font-size: clamp(1.9rem, 4.4vw, 3rem);
+}
+
+.divider {
+  width: clamp(150px, 30vw, 230px);
+  height: auto;
+  color: var(--gold);
+  margin-top: 0.2rem;
+}
+.left .divider {
+  margin-left: -4px;
+}
+
+.subtitle {
+  max-width: 56ch;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+}
